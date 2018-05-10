@@ -1,1 +1,1 @@
-* Design docs
+* [[Design docs]]

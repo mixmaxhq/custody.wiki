@@ -1,4 +1,4 @@
-This document outlines architectures that could be used to implement a fix for #2, that is, report the status of child (webserver) processes run under Supervisor in addition to the status of the parent (build) processes directly monitored by Supervisor.
+This document outlines architectures that could be used to implement a fix for [#2](https://github.com/mixmaxhq/custody/issues/2), that is, report the status of child (webserver) processes run under Supervisor in addition to the status of the parent (build) processes directly monitored by Supervisor.
 
 # v1 Goals
 

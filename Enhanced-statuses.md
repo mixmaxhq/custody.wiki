@@ -53,7 +53,7 @@ Since IPC messages are ephemeral, custody would not immediately report the appro
 
 ## Have the supervised process(es) write to custody-specific logfiles
 
-This approach involves the build process and/or webserver process writing status messages to a custody-specific logfile (as opposed to the default console logfile). This would make it much easier for custody to analyze these logs, since every update to the logfile would be a meaningful message, and the file would not have to be human-readable / the messages could be in a format that was easy for custody to parse.
+This approach involves the build process and/or webserver process writing status messages to a custody-specific per-service logfile (as opposed to the default console logfile). This would make it much easier for custody to analyze these logs, since every update to the logfile would be a meaningful message, and the file would not have to be human-readable / the messages could be in a format that was easy for custody to parse.
 
 It might be ok for the supervised processes to overwrite the contents of this file with every message rather than append to it since custody's only interested in the most recent state.
 

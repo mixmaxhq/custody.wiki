@@ -13,6 +13,10 @@ This document outlines architectures that could be used to implement a fix for #
 
 # Implementation ideas
 
+* [Analyze process logs](#analyze-process-logs)
+* [Use IPC between the supervised process(es) and custody](#use-ipc-between-the-supervised-processes-and-custody)
+* [Have the supervised process(es) write to custody-specific logfiles](#have-the-supervised-processes-write-to-custody-specific-logfiles)
+
 ## Analyze process logs
 
 A simple way to make the statuses more accurate might be for custody to tail process logs. If a message like "process crashed", "error", etc appeared as the final message in the log, custody could consider the process to be in error. Then if a message appeared after that, custody could consider the process to be running again.

@@ -3,10 +3,10 @@ This document outlines architectures that could be used to implement a fix for #
 # v1 Goals
 
 1. custody should report the same process `state` and `description` as Supervisor in the following states:
-  * the build process is stopped
-  * the build process has cleanly exited
-  * the build process has crashed
-  * the build process is running and the child process is also running
+    * the build process is stopped
+    * the build process has cleanly exited
+    * the build process has crashed
+    * the build process is running and the child process is also running
 2. When the child process has crashed, custody should report the child process' `state` ("FATAL") and `description` (an error message).
 3. custody should immediately report the appropriate state on launch, even if the child process crashed prior to custody's launch.
 4. custody should live-update the child process' state just like it live-updates the build process' state.

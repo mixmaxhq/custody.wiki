@@ -57,6 +57,8 @@ This approach involves the build process and/or webserver process writing status
 
 It might be ok for the supervised processes to overwrite the contents of this file with every message rather than append to it since custody's only interested in the most recent state.
 
+https://github.com/mixmaxhq/custody/tree/enhanced_statuses_2 prototypes this.
+
 ### Pros
 
 This approach improves on the IPC model since:

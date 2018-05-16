@@ -60,7 +60,9 @@ It might be ok for the supervised processes to overwrite the contents of this fi
 https://github.com/mixmaxhq/custody/tree/enhanced_statuses_2 prototypes this.
 
 **Update**: this was merged. The logfiles are indeed overwritten with each message. The logfiles are named as
-`NAME_OF_PROGRAM.statefile`, where `NAME_OF_PROGRAM` is the name of the Supervisor program to which the Node process belongs. This does require the user to hardcode the program name into the server processes, which is slightly unfortunate. We explored a model where the statefiles were named `PID.statefile`, and the custody would look up the parent process ID to find the program to which to attribute the state, but this broke down when the server crashed (and the process died), since then custody could no longer, asynchronously, determine the parent process.
+`NAME_OF_PROGRAM.statefile`, where `NAME_OF_PROGRAM` is the name of the Supervisor program to which the Node process belongs.
+
+This does require the user to hardcode the program name into the server processes, which is slightly unfortunate. We explored a model where the statefiles were named `PID.statefile`, and the custody would look up the parent process ID to find the program to which to attribute the state, but this broke down when the server crashed (and the process died), since then custody could no longer, asynchronously, determine the parent process. Another downside of having a `statefile` per-process rather than per-program is that then the `statefile` folder would have to be "garbage-collected" periodically to cull files corresponding to dead processes.
 
 ### Pros
 

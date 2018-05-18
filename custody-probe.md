@@ -1,4 +1,4 @@
-This document outlines architectures that could be used to implement a fix for [#2](https://github.com/mixmaxhq/custody/issues/2), that is, report the status of child (webserver) processes run under Supervisor in addition to the status of the parent (build) processes directly monitored by Supervisor.
+This document outlines potential architectures to be used to implement a fix for [#2](https://github.com/mixmaxhq/custody/issues/2), that is, report the status of child (webserver) processes run under Supervisor in addition to the status of the parent (build) processes directly monitored by Supervisor.
 
 # v1 Goals
 
@@ -15,7 +15,7 @@ This document outlines architectures that could be used to implement a fix for [
 
 * [Analyze process logs](#analyze-process-logs)
 * [Use IPC between the supervised process(es) and custody](#use-ipc-between-the-supervised-processes-and-custody)
-* [Have the supervised process(es) write to custody-specific logfiles](#have-the-supervised-processes-write-to-custody-specific-logfiles) (**chosen**)
+* [Have the supervised process(es) write to custody-specific logfiles](#have-the-supervised-processes-write-to-custody-specific-logfiles) (**chosen**, implemented as #25 / [custody-probe](https://github.com/mixmaxhq/custody-probe)
 
 ## Analyze process logs
 
@@ -57,9 +57,7 @@ This approach involves the build process and/or webserver process writing status
 
 It might be ok for the supervised processes to overwrite the contents of this file with every message rather than append to it since custody's only interested in the most recent state.
 
-https://github.com/mixmaxhq/custody/tree/enhanced_statuses_2 prototypes this.
-
-**Update**: this was merged. The logfiles are indeed overwritten with each message. The logfiles are named as
+**Update**: this was implemented as #25 / [custody-probe](https://github.com/mixmaxhq/custody-probe). The logfiles are indeed overwritten with each message. The logfiles are named as
 `NAME_OF_PROGRAM.statefile`, where `NAME_OF_PROGRAM` is the name of the Supervisor program to which the Node process belongs.
 
 This does require the user to hardcode the program name into the server processes, which is slightly unfortunate. We explored a model where the statefiles were named `PID.statefile`, and the custody would look up the parent process ID to find the program to which to attribute the state, but this broke down when the server crashed (and the process died), since then custody could no longer, asynchronously, determine the parent process. Another downside of having a `statefile` per-process rather than per-program is that then the `statefile` folder would have to be "garbage-collected" periodically to cull files corresponding to dead processes.

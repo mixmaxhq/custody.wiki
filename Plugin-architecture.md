@@ -16,8 +16,8 @@ Cons:
 
 ## Own framework
 
-Given the limitations of js-plugins, *I think we should explore defining our own plugin framework*, configured like [ESLint](https://eslint.org/docs/user-guide/configuring#configuring-plugins) but possibly with a conceptual model similar to js-plugins' (*need to look into what ESLint's looks like*).
+Given the limitations of js-plugins, I think we should **explore defining our own plugin framework**, configured like [ESLint](https://eslint.org/docs/user-guide/configuring#configuring-plugins) but possibly with a conceptual model similar to js-plugins' (need to **look into what ESLint's looks like**).
 
 By default this would use a configuration file located located at `~/.custodyclirc` but we could support local configuration files or a `-c` flag in the future.
 
-It would be nice if globally-installed plugins could *offer to register themselves into that file*, possibly using [`is-installed-globally`](https://github.com/sindresorhus/is-installed-globally).
+It would be nice if globally-installed plugins could offer to **register themselves into that file**, possibly using [`is-installed-globally`](https://github.com/sindresorhus/is-installed-globally).

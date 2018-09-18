@@ -21,3 +21,8 @@ Given the limitations of js-plugins, I think we should **explore defining our ow
 By default this would use a configuration file located located at `~/.custodyclirc` but we could support local configuration files or a `-c` flag in the future.
 
 It would be nice if globally-installed plugins could offer to **register themselves into that file**, possibly using [`is-installed-globally`](https://github.com/sindresorhus/is-installed-globally).
+
+## Plugin API
+
+* Return an object e.g. `{ controls }` (like Babel) or call an explicit API e.g. `custody.addControl` like unsure?
+* `custody.debug` === `debug(msg) { screen.debug(msg); }`.

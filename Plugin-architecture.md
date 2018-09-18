@@ -24,13 +24,17 @@ It would be nice if globally-installed plugins could offer to **register themsel
 
 ## Plugin API
 
+### Users
+
+* `.custodyrc` like [Babel](https://babeljs.io/docs/en/next/plugins#plugin-shorthand)?
+
 ### Custody
 
 * `custody.debug` === `debug(msg) { screen.debug(msg); }`.
 
 ### Plugins
 
-* Return an object e.g. `{ controls }` (like Babel) or call an explicit API e.g. `custody.addControl` (like…)?
+* Return an object e.g. `{ controls }` (like [Babel](https://github.com/jamiebuilds/babel-handbook/blob/master/translations/en/plugin-handbook.md#toc-writing-your-first-babel-plugin)) or call an explicit API e.g. `custody.addControl` (like…)?
 
 #### Controls
 

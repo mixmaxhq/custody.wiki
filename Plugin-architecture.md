@@ -24,5 +24,49 @@ It would be nice if globally-installed plugins could offer to **register themsel
 
 ## Plugin API
 
-* Return an object e.g. `{ controls }` (like Babel) or call an explicit API e.g. `custody.addControl` like unsure?
+### Custody
+
 * `custody.debug` === `debug(msg) { screen.debug(msg); }`.
+
+### Plugins
+
+* Return an object e.g. `{ controls }` (like Babel) or call an explicit API e.g. `custody.addControl` (like…)?
+
+#### Controls
+
+```js
+controls: [
+  [shortcut, klass]  // Ex: ['t', RestartServer
+]
+```
+
+```js
+class RestartServer {
+  // TODO
+  static async supports(process) {
+	const cwd = await getWorkingDirectory(this.process);
+    try {
+      statSync(path.join(cwd, 'app.js'));
+      return true;
+    } catch (e) {
+      if (e.code === 'ENOENT') {
+        return false;
+      }
+      throw e;
+    }   
+  }
+
+  constructor(process) {
+    this.process = process;
+  }
+
+  get verb() {
+    return 'restart (just the server)';
+  }
+
+  async toggle() {
+    const cwd = await getWorkingDirectory(this.process);
+    return exec('touch app.js', { cwd });
+  }
+}
+```

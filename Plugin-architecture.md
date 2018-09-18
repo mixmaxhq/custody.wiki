@@ -44,7 +44,7 @@ controls: [
 class RestartServer {
   // TODO
   static async supports(process) {
-	const cwd = await getWorkingDirectory(this.process);
+	const cwd = await getWorkingDirectory(process);
     try {
       statSync(path.join(cwd, 'app.js'));
       return true;

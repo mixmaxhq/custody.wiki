@@ -39,8 +39,10 @@ It would be nice if globally-installed plugins could offer to **register themsel
 #### Controls
 
 ```js
-controls: [
-  [shortcut, klass]  // Ex: ['t', RestartServer
+controls(process, state) {
+  return [
+    [shortcut, commandDescription]  // Ex: [opts.key || 't', new RestartServer(process)]
+  ];
 ]
 ```
 

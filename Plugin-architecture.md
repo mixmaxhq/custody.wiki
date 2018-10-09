@@ -34,12 +34,12 @@ It would be nice if globally-installed plugins could offer to **register themsel
 
 ### Plugins
 
-* Return an object e.g. `{ controls }` (like [Babel](https://github.com/jamiebuilds/babel-handbook/blob/master/translations/en/plugin-handbook.md#toc-writing-your-first-babel-plugin)) or call an explicit API e.g. `custody.addControl` (like…)?
+* Return an object e.g. `{ commands }` (like [Babel](https://github.com/jamiebuilds/babel-handbook/blob/master/translations/en/plugin-handbook.md#toc-writing-your-first-babel-plugin)) or call an explicit API e.g. `custody.addCommand` (like…)?
 
-#### Controls
+#### Commands
 
 ```js
-controls(process, state) {
+commands(process, state) {
   return [
     [shortcut, commandDescription]  // Ex: [opts.key || 't', new RestartServer(process)]
   ];

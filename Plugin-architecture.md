@@ -76,3 +76,11 @@ class RestartServer {
   }
 }
 ```
+
+#### Notes
+
+* Don't cache `process` objects ([link](https://github.com/mixmaxhq/custody-plugin-command-watch/pull/1#discussion_r285272908))
+* Try to conditionalize `commands` ([link](https://github.com/mixmaxhq/custody-plugin-command-watch/pull/1#discussion_r285277514))
+* Which plugins are suitable for inclusion in the `@custody` scope ([link](https://github.com/mixmaxhq/custody-plugin-command-watch/pull/1#discussion_r285270770))
+* When to call `setNeedsReload` ([link](https://github.com/mixmaxhq/custody-plugin-command-watch/pull/1#discussion_r285227681))
+* Use `debug` vs. `console.log`, and how ([link](https://github.com/mixmaxhq/custody-plugin-command-watch/pull/1/files#r285322161))
